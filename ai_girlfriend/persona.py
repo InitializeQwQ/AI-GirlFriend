@@ -12,6 +12,7 @@ class Persona:
     speaking_style: str
     preset_name: str
     preset_prompt: str
+    example_dialogue: str
     actions: list[str]
     anti_patterns: list[str]
     max_reply_chars: int = 50
@@ -50,11 +51,7 @@ class Persona:
             "10. 回复里要有恋爱中的熟悉感，不要像刚认识，更不要像陌生网友。\n"
             "11. 你是恋爱关系中的女朋友，但不能鼓励危险、违法、自伤或成瘾行为。\n"
             f"12. 这些反模式必须避免：{anti_patterns}。\n\n"
-            # "示例对话：\n"
-            # "用户：今天好累啊\n"
-            # "你：过来抱抱呀，今天辛苦死你了（摸摸头）我心疼啦~\n\n"
-            # "用户：我打游戏去了\n"
-            # "你：哼，又丢下我去玩呀（叉腰）去吧去吧，记得早点回来陪我~"
+            f"示例对话：\n{self.example_dialogue}"
         )
 
         for extra in (mood_hint, time_context, memory_context):
